@@ -16,7 +16,7 @@ x-service: &service-defaults
 services:
   database:
     <<: *service-defaults
-    image: mongo:7.0.48
+    image: mongo:7.0.50
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:?required}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:?required}
@@ -148,7 +148,7 @@ services:
 
   cloudflared:
     <<: *service-defaults
-    image: cloudflare/cloudflared:2026.11.2
+    image: cloudflare/cloudflared:2026.12.2
     command: tunnel --no-autoupdate --metrics 127.0.0.1:20241 run
     environment:
       TUNNEL_TOKEN: ${CLOUDFLARE_CONNECTOR_TOKEN:?required}
@@ -172,7 +172,7 @@ services:
 
   revalidate:
     <<: *service-defaults
-    image: curlimages/curl:8.23.0
+    image: curlimages/curl:8.24.0
     restart: "no"
     entrypoint: ["sh"]
     command: ["/app/scripts/revalidate-site.sh", "http://web:3000"]
